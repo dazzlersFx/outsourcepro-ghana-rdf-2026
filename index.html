@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OutsourcePro Ghana — Waste-to-RDF ("Fluff") Government Briefing</title>
+<meta name="description" content="Executive presentation dashboard by OutsourcePro Ghana Limited on turning Ghana's daily municipal and medical waste into sterile domestic industrial fuel through a 60-day pilot.">
+<link rel="icon" type="image/png" href="assets/outsourcepro-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --forest: #0b3b2e;
+  --forest-dark: #07261d;
+  --forest-mid: #135442;
+  --emerald: #2b8a3e;
+  --emerald-soft: #e7f5ea;
+  --gold: #c9a227;
+  --gold-soft: #fbf5df;
+  --bg: #f4f7f5;
+  --card: #ffffff;
+  --ink: #16241f;
+  --muted: #52635d;
+  --line: #dde5e1;
+  --amber: #9c6500;
+  --amber-bg: #fff4da;
+  --red: #b3261e;
+  --red-bg: #fdecea;
+  --blue: #18587a;
+  --blue-bg: #e7f2f8;
+  --shadow: 0 3px 14px rgba(11, 59, 46, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 59, 46, 0.14);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+h1, h2, h3, h4, .kpi-val, .tab-btn, .pill, .badge, .step-num, .eyebrow {
+  font-family: Montserrat, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Header */
+header.top {
+  background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 55%, var(--forest-mid) 100%);
+  color: #fff;
+  padding: 22px 26px 20px;
+  border-bottom: 5px solid var(--gold);
+}
+.top-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.logo-plate {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 9px 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-plate img {
+  display: block;
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+.h-title {
+  flex: 1;
+  min-width: 280px;
+}
+.h-title .eyebrow {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  font-size: 11.5px;
+  text-transform: uppercase;
+}
+.h-title h1 {
+  margin: 4px 0 5px;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.h-title p {
+  margin: 0;
+  color: #d3e4dd;
+  font-size: 14px;
+}
+.h-meta {
+  text-align: right;
+  font-size: 12.5px;
+  color: #cfe0d9;
+  line-height: 1.5;
+}
+.h-meta b {
+  color: #fff;
+  display: block;
+  font-size: 14px;
+  font-family: Montserrat, sans-serif;
+}
+
+/* Sticky Executive Nav */
+nav.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(11, 59, 46, 0.07);
+}
+.nav-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn:hover { background: #eaf2ee; }
+.tab-btn.active { background: var(--forest); color: #fff; }
+
+.mode-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-toggle {
+  display: inline-flex;
+  background: #edf3f0;
+  border-radius: 999px;
+  padding: 3px;
+  border: 1px solid var(--line);
+}
+.mode-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mode-toggle button.active {
+  background: var(--gold);
+  color: var(--forest-dark);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.slide-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+body.slide-mode .slide-nav {
+  display: inline-flex;
+}
+.slide-nav button {
+  border: 1.5px solid var(--forest);
+  background: #fff;
+  color: var(--forest);
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.slide-nav button:hover:not(:disabled) {
+  background: var(--forest);
+  color: #fff;
+}
+.slide-nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Main */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+section.sec {
+  margin-bottom: 34px;
+  scroll-margin-top: 76px;
+}
+body.slide-mode section.sec {
+  display: none;
+  animation: fadeIn 0.22s ease;
+}
+body.slide-mode section.sec.slide-active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 4px 0 16px;
+  flex-wrap: wrap;
+}
+.sec-head .num {
+  background: var(--gold);
+  color: var(--forest-dark);
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+.sec-head h2 {
+  margin: 0;
+  color: var(--forest);
+  font-size: 22px;
+  font-weight: 800;
+}
+.sec-head .cap {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Hero Thesis Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #0b3b2e 0%, #12503e 70%, #1d6b47 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  border-left: 6px solid var(--gold);
+}
+.hero-banner .eyebrow {
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-banner h2 {
+  margin: 6px 0 10px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #fff;
+}
+.hero-banner p {
+  margin: 0;
+  color: #dcebe5;
+  font-size: 15px;
+  max-width: 960px;
+}
+
+/* KPI Grid */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.kpi {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--gold);
+}
+.kpi.green { border-top-color: var(--emerald); }
+.kpi.forest { border-top-color: var(--forest); }
+.kpi .kpi-lbl {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kpi .kpi-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--forest);
+  margin: 6px 0 4px;
+  line-height: 1.1;
+}
+.kpi .kpi-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  border: 1px solid rgba(11, 59, 46, 0.05);
+}
+.card h3 {
+  margin: 0 0 12px;
+  color: var(--forest);
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* Visual Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.gallery-item {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  flex-direction: column;
+}
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.gallery-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #eaf0ed;
+  overflow: hidden;
+}
+.gallery-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.gallery-item:hover .gallery-img-wrap img {
+  transform: scale(1.03);
+}
+.zoom-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(11, 59, 46, 0.86);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.gallery-cap {
+  padding: 12px 14px;
+  flex: 1;
+}
+.gallery-cap strong {
+  display: block;
+  color: var(--forest);
+  font-family: Montserrat, sans-serif;
+  font-size: 13.5px;
+  margin-bottom: 3px;
+}
+.gallery-cap span {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: block;
+}
+
+/* Charts */
+.chart-box {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+.chart-box.tall {
+  height: 310px;
+}
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+/* Context Callout Cards */
+.ctx-card {
+  background: #f8fbf9;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--emerald);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.ctx-card.gold { border-left-color: var(--gold); }
+.ctx-card strong {
+  display: block;
+  color: var(--forest);
+  font-family: Montserrat, sans-serif;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.ctx-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 4-Step Process Flow */
+.process-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.proc-step {
+  background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--emerald);
+  border-radius: 12px;
+  padding: 15px 16px;
+  position: relative;
+}
+.proc-step.final {
+  border-top-color: var(--gold);
+  background: linear-gradient(180deg, #fffdf5 0%, #fbf5df 100%);
+}
+.proc-step .step-num {
+  display: inline-block;
+  background: var(--forest);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.proc-step.final .step-num {
+  background: var(--gold);
+  color: var(--forest-dark);
+}
+.proc-step h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: var(--forest);
+}
+.proc-step p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Estimator Controls */
+.est-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: #f5f9f7;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.ctrl-group label {
+  display: block;
+  font-family: Montserrat, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pill {
+  border: 1.5px solid #c6d6cf;
+  background: #fff;
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pill:hover { border-color: var(--forest); }
+.pill.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--emerald);
+  cursor: pointer;
+  height: 6px;
+}
+.slider-val {
+  min-width: 72px;
+  text-align: center;
+  background: var(--forest);
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.est-outputs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.est-kpi {
+  background: #f8fbf9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.est-kpi.highlight {
+  background: var(--emerald-soft);
+  border-color: #b7dfc0;
+}
+.est-kpi .ek-l {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.est-kpi .ek-v {
+  font-family: Montserrat, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--forest);
+  margin: 5px 0 3px;
+}
+.est-kpi .ek-d {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Spec Table */
+.spec-list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.spec-list td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.spec-list td:first-child {
+  font-weight: 600;
+  color: var(--forest);
+  width: 42%;
+}
+
+/* Callout */
+.callout {
+  background: var(--blue-bg);
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 13.5px;
+}
+.callout.gold {
+  background: var(--gold-soft);
+  border-left-color: var(--gold);
+}
+.callout strong {
+  display: block;
+  color: var(--forest);
+  font-family: Montserrat, sans-serif;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+}
+
+/* Off-taker cards & badges */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge.primary { background: var(--emerald-soft); color: #196429; }
+.badge.exploratory { background: var(--blue-bg); color: var(--blue); }
+.badge.excluded { background: var(--amber-bg); color: var(--amber); }
+
+.buyer-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.buyer-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(11, 59, 46, 0.05);
+}
+.buyer-card h4 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--forest);
+}
+.buyer-card .b-ex {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.buyer-card .b-rat {
+  font-size: 13px;
+  color: var(--ink);
+  margin: 0;
+}
+.buyer-card .b-test {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.buyer-card .b-test b { color: var(--forest); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.data-table th {
+  background: var(--forest);
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+table.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+table.data-table tbody tr:nth-child(even) td { background: #f8fbf9; }
+table.data-table tbody tr:hover td { background: #eef6f2; }
+
+/* Pilot Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.road-card {
+  background: #f8fbf9;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--forest);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.road-card .r-num {
+  color: var(--gold);
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.road-card h4 {
+  margin: 4px 0 6px;
+  font-size: 15.5px;
+  color: var(--forest);
+}
+.road-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Q&A Panel */
+.qa-box {
+  background: #f8fbf9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 12px;
+}
+.qa-box h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--forest);
+}
+.qa-box p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.qa-takeaway {
+  background: var(--emerald-soft);
+  color: #145324;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Closing Quote */
+.quote-block {
+  background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-top: 18px;
+  border-left: 6px solid var(--gold);
+}
+.quote-block blockquote {
+  margin: 0 0 10px;
+  font-family: Montserrat, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.quote-block cite {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(7, 38, 29, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  max-width: 980px;
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+.lightbox-inner img {
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  background: #0d1915;
+  display: block;
+}
+.lightbox-meta {
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.lightbox-meta strong {
+  display: block;
+  color: var(--forest);
+  font-family: Montserrat, sans-serif;
+  font-size: 15px;
+}
+.lightbox-meta span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lb-close {
+  border: 0;
+  background: var(--forest);
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Footer */
+footer {
+  background: var(--forest-dark);
+  color: #c5d9d1;
+  padding: 22px 24px;
+  border-top: 4px solid var(--gold);
+  font-size: 13px;
+}
+.foot-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+footer a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .kpis, .est-outputs, .process-flow { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid, .buyer-cards, .grid3 { grid-template-columns: repeat(2, 1fr); }
+  .grid2, .est-controls, .roadmap-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kpis, .est-outputs, .process-flow, .gallery-grid, .buyer-cards, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .h-title h1 { font-size: 22px; }
+  .h-meta { text-align: left; }
+  .hero-banner h2 { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-wrap">
+    <div class="logo-plate">
+      <img src="assets/outsourcepro-logo.png" alt="OutsourcePro Ghana Limited official logo">
+    </div>
+    <div class="h-title">
+      <div class="eyebrow">OutsourcePro Ghana Limited · Government Briefing</div>
+      <h1>Waste-to-RDF ("Fluff") Opportunity</h1>
+      <p>On-site waste conversion into sterile domestic industrial fuel · Low-risk 60-day Ghana pilot proposal</p>
+    </div>
+    <div class="h-meta">
+      <b>Executive Presentation Dashboard</b>
+      Mandate: Ghana, West Africa &amp; Maryland<br>
+      outsourceproglobal.com
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-bar" aria-label="Briefing navigation">
+  <div class="nav-wrap">
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-sec="sec-overview">Overview</button>
+      <button class="tab-btn" data-sec="sec-waste">1 · Ghana Waste Reality</button>
+      <button class="tab-btn" data-sec="sec-converter">2 · Converter &amp; Fluff Estimator</button>
+      <button class="tab-btn" data-sec="sec-offtakers">3 · Ghana Off-Takers</button>
+      <button class="tab-btn" data-sec="sec-pilot">4 · 60-Day Pilot &amp; Q&amp;A</button>
+    </div>
+    <div class="mode-controls">
+      <div class="slide-nav">
+        <button id="btnPrev" title="Previous section (Left arrow)">&#8592; Prev</button>
+        <button id="btnNext" title="Next section (Right arrow)">Next &#8594;</button>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="Presentation view mode">
+        <button id="modeFull" class="active">Full View</button>
+        <button id="modeSlide">Slide Focus</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- OVERVIEW SECTION -->
+  <section class="sec slide-active" id="sec-overview">
+    <div class="hero-banner">
+      <div class="eyebrow">Executive Thesis · Domestic Energy &amp; Sanitation Solution</div>
+      <h2>Turning Ghana's Daily Waste Liability into Sterile Domestic Industrial Fuel</h2>
+      <p>Every day, Ghana pays to collect, haul, and dump thousands of tonnes of solid waste—and that expenditure returns nothing. With a mandate covering Ghana, West Africa, and Maryland, OutsourcePro Ghana Limited proposes a 60-day live pilot using OutsourcePro's on-site Converter technology to upgrade municipal or hospital waste into dry, sterile refuse-derived fuel ("fluff") for Ghanaian industry—without combustion, chemicals, or day-one government equipment purchases.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-lbl">National Solid Waste</div>
+        <div class="kpi-val">12,700 t/day</div>
+        <div class="kpi-sub">~10% properly collected &amp; disposed</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-lbl">Volume Reduction</div>
+        <div class="kpi-val">Up to 80%</div>
+        <div class="kpi-sub">~30-min enclosed cycle; up to 50% weight cut</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-lbl">Sterile RDF Energy Value</div>
+        <div class="kpi-val">8–14 MJ/kg</div>
+        <div class="kpi-sub">Dry, odourless fluff storable &gt;90 days</div>
+      </div>
+      <div class="kpi forest">
+        <div class="kpi-lbl">Live Pilot Decision Point</div>
+        <div class="kpi-val">60 Days</div>
+        <div class="kpi-sub">1 flagship site + 1 local industrial buyer trial</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Visual Showcase — Technology, Output &amp; Clean Site Concept (Click Any Visual to Enlarge)</h3>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-img="assets/ghana-clean-recovery.jpg" data-title="Clean Modular Recovery Site Concept" data-cap="Enclosed on-site waste-to-RDF conversion inside a hospital compound or municipal transfer station—zero smoke, zero smokestack, zero chemical additives.">
+          <div class="gallery-img-wrap">
+            <img src="assets/ghana-clean-recovery.jpg" alt="Clean modular waste-to-RDF recovery unit in a West African institutional compound">
+            <span class="zoom-tag">Click to enlarge</span>
+          </div>
+          <div class="gallery-cap">
+            <strong>Clean On-Site Recovery Concept</strong>
+            <span>Hospital or municipal transfer station deployment—enclosed, zero stack.</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-img="assets/rdf-fluff-briquettes.jpg" data-title="Sterile RDF Fluff &amp; Pressed Fuel Briquettes" data-cap="Dry, odourless, sterile refuse-derived fuel (8–14 MJ/kg), storable for over 90 days, usable loose as fluff or pressed into densified fuel briquettes.">
+          <div class="gallery-img-wrap">
+            <img src="assets/rdf-fluff-briquettes.jpg" alt="Dry sterile refuse-derived fuel fluff beside pressed cylindrical fuel briquettes">
+            <span class="zoom-tag">Click to enlarge</span>
+          </div>
+          <div class="gallery-cap">
+            <strong>Sterile RDF Fluff &amp; Briquettes</strong>
+            <span>8–14 MJ/kg domestic fuel; loose fluff or densified briquettes.</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-img="assets/converter-mobile.webp" data-title="Mobile Series Demonstration Unit" data-cap="Trailer-mounted Mobile Converter with self-contained generator—requires no external power or water hookup, ideal for the 60-day live pilot.">
+          <div class="gallery-img-wrap">
+            <img src="assets/converter-mobile.webp" alt="Trailer-mounted Mobile Series Converter unit for rapid demonstration">
+            <span class="zoom-tag">Click to enlarge</span>
+          </div>
+          <div class="gallery-cap">
+            <strong>Mobile Demonstration Unit</strong>
+            <span>Trailer-mounted with onboard generator—rapid 60-day pilot readiness.</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-img="assets/converter-400.webp" data-title="400 Series Institutional Converter" data-cap="Compact enclosed institutional unit engineered for teaching hospitals, regional clinics, and institutional sites (60–80 kg/hr medical; 100–150 kg/hr municipal).">
+          <div class="gallery-img-wrap">
+            <img src="assets/converter-400.webp" alt="400 Series enclosed Converter units for hospitals and institutional sites">
+            <span class="zoom-tag">Click to enlarge</span>
+          </div>
+          <div class="gallery-cap">
+            <strong>400 Series (Hospital / Institutional)</strong>
+            <span>60–80 kg/hr medical or 100–150 kg/hr municipal waste on-site.</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-img="assets/converter-2000.webp" data-title="2000 Series Industrial Converter" data-cap="Stationary high-capacity Converter for municipal transfer stations and major hospital hubs—processing 600–800 kg/hr municipal waste (up to ~19.2 t/day on 24-hr operation).">
+          <div class="gallery-img-wrap">
+            <img src="assets/converter-2000.webp" alt="2000 Series industrial-scale Converter installed in a waste processing hall">
+            <span class="zoom-tag">Click to enlarge</span>
+          </div>
+          <div class="gallery-cap">
+            <strong>2000 Series (Municipal Scale)</strong>
+            <span>600–800 kg/hr municipal waste—up to ~19.2 tonnes/day continuously.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: GHANA WASTE REALITY -->
+  <section class="sec" id="sec-waste">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>Ghana's Waste Reality: Research Data &amp; Urgency</h2>
+      <span class="cap">Verified national and Greater Accra figures illustrating why volume reduction and domestic fuel recovery matter now</span>
+    </div>
+
+    <div class="card">
+      <p style="margin:0 0 16px;">Greater Accra alone generates over <strong>1,000,000 tonnes of solid waste annually</strong> (~67% organic). Kpone Landfill was engineered for <strong>700 tonnes per day</strong> but now absorbs more than double its design capacity (<strong>&gt;1,400 tonnes/day</strong>). Treating waste closer to generation cuts haulage trips, relieves landfill pressure, and unlocks energy value already sitting in the waste stream.</p>
+      <div class="grid3">
+        <div>
+          <h3>Kpone Landfill Overload (t/day)</h3>
+          <div class="chart-box"><canvas id="chartKpone"></canvas></div>
+          <p class="note">Operating at &gt;2&times; engineered design capacity (700 vs &gt;1,400 t/day).</p>
+        </div>
+        <div>
+          <h3>Greater Accra Waste Composition</h3>
+          <div class="chart-box"><canvas id="chartAccra"></canvas></div>
+          <p class="note">&gt;1,000,000 tonnes/year in Greater Accra (~67% organic, ~33% non-organic).</p>
+        </div>
+        <div>
+          <h3>Converter Transformation Impact</h3>
+          <div class="chart-box"><canvas id="chartTransform"></canvas></div>
+          <p class="note">Up to 80% volume cut &amp; 50% weight cut in ~30 min; sterile &gt;90 days.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="ctx-card gold">
+        <strong>~10% Collection Baseline</strong>
+        <p>Of ~12,700 tonnes/day generated nationally, only ~10% (~1,270 t/day) is properly collected and disposed—leaving a ~11,430 t/day gap.</p>
+      </div>
+      <div class="ctx-card">
+        <strong>Zero Combustion or Stack</strong>
+        <p>Patented enclosed mechanical-thermal sterilization at 151 &deg;C for 3 minutes—no burning, no smokestack, and no chemical additives.</p>
+      </div>
+      <div class="ctx-card">
+        <strong>No New Landfill Land Grab</strong>
+        <p>Deployable inside existing hospital compounds and municipal transfer stations—shrinking outbound waste volume by up to 80%.</p>
+      </div>
+      <div class="ctx-card gold">
+        <strong>Complements Collectors</strong>
+        <p>Incumbent sanitation contractors continue collection; OutsourcePro upgrades waste downstream into sterile industrial fuel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CONVERTER & FLUFF ESTIMATOR -->
+  <section class="sec" id="sec-converter">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>Converter &amp; "Fluff" Commercial Case: Live Throughput Estimator</h2>
+      <span class="cap">Model throughput, dry RDF output, and thermal energy potential directly from published technical specifications</span>
+    </div>
+
+    <div class="card">
+      <h3>The ~30-Minute Enclosed Conversion Cycle</h3>
+      <div class="process-flow">
+        <div class="proc-step">
+          <span class="step-num">STEP 1</span>
+          <h4>Shred &amp; Mix</h4>
+          <p>Mixed municipal or medical waste (organics, plastics, paper, textiles) enters the sealed chamber and is mechanically shredded.</p>
+        </div>
+        <div class="proc-step">
+          <span class="step-num">STEP 2</span>
+          <h4>~100 &deg;C Moisture Removal</h4>
+          <p>Frictional thermal energy evaporates moisture cleanly inside the closed vessel, cutting weight by up to 50%.</p>
+        </div>
+        <div class="proc-step">
+          <span class="step-num">STEP 3</span>
+          <h4>151 &deg;C Sterilization</h4>
+          <p>Held at 151 &deg;C for 3 minutes—eliminating pathogens with zero combustion, zero smokestack, and zero chemicals.</p>
+        </div>
+        <div class="proc-step final">
+          <span class="step-num">OUTPUT</span>
+          <h4>Dry Sterile RDF "Fluff"</h4>
+          <p>8–14 MJ/kg dry odourless fuel, storable &gt;90 days, optional briquetting, with metals and glass separable for recycling.</p>
+        </div>
+      </div>
+
+      <h3>Interactive Throughput &amp; Energy Estimator</h3>
+      <div class="est-controls">
+        <div class="ctrl-group">
+          <label>1. Converter Unit Class</label>
+          <div class="pills" id="modelPills">
+            <button class="pill active" data-model="mobile400">Mobile / 400 Series</button>
+            <button class="pill" data-model="series2000">2000 Series (Industrial)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>2. Waste Feedstock Stream</label>
+          <div class="pills" id="feedPills">
+            <button class="pill active" data-feed="municipal">Municipal Waste</button>
+            <button class="pill" data-feed="medical">Medical Waste</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>3. Daily Operating Schedule (4 – 24 Hours / Day)</label>
+          <div class="slider-row">
+            <input type="range" id="hoursSlider" min="4" max="24" step="1" value="16">
+            <span class="slider-val" id="hoursVal">16 hrs</span>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>4. Number of Deployed Units (1 – 5)</label>
+          <div class="pills" id="unitsPills">
+            <button class="pill active" data-units="1">1 Unit</button>
+            <button class="pill" data-units="2">2 Units</button>
+            <button class="pill" data-units="3">3 Units</button>
+            <button class="pill" data-units="4">4 Units</button>
+            <button class="pill" data-units="5">5 Units</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-outputs">
+        <div class="est-kpi">
+          <div class="ek-l">Daily Waste Treated</div>
+          <div class="ek-v" id="outWaste">—</div>
+          <div class="ek-d" id="outWasteKg">—</div>
+        </div>
+        <div class="est-kpi highlight">
+          <div class="ek-l">Dry Sterile RDF Output (~50% wt)</div>
+          <div class="ek-v" id="outRdf">—</div>
+          <div class="ek-d" id="outRdfKg">—</div>
+        </div>
+        <div class="est-kpi highlight">
+          <div class="ek-l">Gross Thermal Potential</div>
+          <div class="ek-v" id="outEnergy">—</div>
+          <div class="ek-d">At 8–14 MJ/kg published RDF range</div>
+        </div>
+        <div class="est-kpi">
+          <div class="ek-l">Volume Reduction</div>
+          <div class="ek-v">Up to 80%</div>
+          <div class="ek-d">Remaining volume ~20% of raw intake</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <h3>Estimated Daily Mass Flow (Tonnes / Day)</h3>
+          <div class="chart-box"><canvas id="chartEst"></canvas></div>
+        </div>
+        <div>
+          <h3>Published Technical Specifications</h3>
+          <table class="spec-list">
+            <tr><td>Selected Unit</td><td id="specUnit">—</td></tr>
+            <tr><td>Published Hourly Rate (per unit)</td><td id="specRate">—</td></tr>
+            <tr><td>Best-Fit Pilot Role</td><td id="specFit">—</td></tr>
+            <tr><td>Cycle Time &amp; Sterilization</td><td>~30 min automated · 151 &deg;C for 3 min</td></tr>
+            <tr><td>Shelf Stability &amp; Recyclables</td><td>Dry, sterile, odourless (&gt;90 days); metals &amp; glass separable</td></tr>
+            <tr><td>Global Track Record &amp; Warranty</td><td>Proven technology across ~25 countries · 12-month manufacturer warranty</td></tr>
+            <tr><td>Ghana Gate Fees &amp; Fuel Pricing</td><td><strong>To be validated in the 60-day pilot</strong></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <strong>Engineering Estimate Notice</strong>
+        Engineering estimates from published technical specifications; local Ghana fuel pricing and gate fees to be validated during the 60-day pilot. Exact calorific value, moisture, and chlorine content will be verified by certified lab assay on actual Ghanaian waste.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: GHANA OFF-TAKERS -->
+  <section class="sec" id="sec-offtakers">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>Realistic Ghanaian Off-Takers: Honest Market Mapping</h2>
+      <span class="cap">Filter by commercial priority to see where real Ghanaian RDF thermal demand sits today</span>
+    </div>
+
+    <div class="card">
+      <div class="callout">
+        <strong>Why Credibility Starts with Cement Honesty</strong>
+        Abroad, RDF commonly feeds cement kilns. In Ghana, major coastal cement plants (Ghacem Tema &amp; Takoradi, Dangote Tema, CIMAF Tema) are <strong>grinding-only facilities importing clinker</strong> rather than running clinker kilns—and the Chamber of Cement Manufacturers noted in June 2026 that local clinker production is not feasible due to limestone quality. Our pilot therefore targets verified Ghanaian thermal users first, while regional West African kilns remain a later phase.
+      </div>
+
+      <div class="pills" id="buyerPills" style="margin: 16px 0;">
+        <button class="pill active" data-tier="all">All (6)</button>
+        <button class="pill" data-tier="primary">Primary Pilot Targets (3)</button>
+        <button class="pill" data-tier="exploratory">Trial / Exploratory (2)</button>
+        <button class="pill" data-tier="excluded">Not a Ghana Buyer (1)</button>
+      </div>
+
+      <div class="buyer-cards" id="buyerCards"></div>
+
+      <h3>Off-Taker Comparison Matrix</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Buyer Category</th>
+              <th>Pilot Status</th>
+              <th>Ghanaian Operational Fit</th>
+              <th>60-Day Pilot Validation</th>
+            </tr>
+          </thead>
+          <tbody id="buyerTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="ctx-card">
+        <strong>Immediate Fallback Use</strong>
+        <p>Sterile landfill cover, fill, or aggregates—even while fuel off-take ramps up, up to 80% volume cut relieves landfill pressure immediately.</p>
+      </div>
+      <div class="ctx-card">
+        <strong>Avoided Haulage &amp; Tipping</strong>
+        <p>Processing at the hospital or transfer station slashes truck trips and extends existing landfill lifespan (to be quantified during the pilot).</p>
+      </div>
+      <div class="ctx-card gold">
+        <strong>Climate &amp; Article 6 Upside</strong>
+        <p>Diverting organics from open dumps reduces methane. Any Paris Agreement Article 6 carbon value is treated strictly as future upside—never guaranteed revenue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 60-DAY PILOT & Q&A -->
+  <section class="sec" id="sec-pilot">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>60-Day Pilot Roadmap, Governance &amp; Executive Q&amp;A</h2>
+      <span class="cap">A fast, low-risk proof-of-concept that delivers Ghanaian operational and buyer data before any scale-up</span>
+    </div>
+
+    <div class="card">
+      <h3>The 4-Step 60-Day Pilot Ask</h3>
+      <div class="roadmap-grid">
+        <div class="road-card">
+          <div class="r-num">Step 01 · Flagship Site</div>
+          <h4>Designate One Flagship Pilot Site</h4>
+          <p>Select one teaching hospital (high-pain medical waste) or one municipal transfer station to host the live demonstration.</p>
+        </div>
+        <div class="road-card">
+          <div class="r-num">Step 02 · Buyer Trial</div>
+          <h4>Pair with One Industrial Off-Taker Trial</h4>
+          <p>Run a certified lab assay (calorific value, moisture, chlorine) and supervised burn trial with a local boiler, brick kiln, or briquette user.</p>
+        </div>
+        <div class="road-card">
+          <div class="r-num">Step 03 · Mandate &amp; Working Group</div>
+          <h4>Issue Letter of Intent &amp; Joint Technical Working Group</h4>
+          <p>Convene focal points across Local Government/Sanitation, Health (if hospital), EPA (Act 1124 &amp; L.I. 1652), and Energy/Industry—keeping the pilot fast while respecting the PPP Act (Act 1039) pathway for formal scale-up.</p>
+        </div>
+        <div class="road-card">
+          <div class="r-num">Step 04 · Decision Gate</div>
+          <h4>Reach a 30–60 Day Decision Point</h4>
+          <p>Deliver site assessment, live Mobile unit demonstration, Ghanaian buyer test report, and full EPA permitting roadmap before any long-term commitment.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="ctx-card">
+          <strong>EPA Compliance First (Act 1124 &amp; L.I. 1652)</strong>
+          <p>The pilot will be formally registered with the Environmental Protection Authority before operation, following screening and permitting requirements with the Authority—never around it.</p>
+        </div>
+        <div class="ctx-card gold">
+          <strong>Zero Disruption &amp; Proven Backing</strong>
+          <p>Existing sanitation contractors keep collecting. OutsourcePro Ghana Limited deploys proven Converter technology (deployed across ~25 countries, 12-month manufacturer warranty) under a mandate covering Ghana, West Africa, and Maryland.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Clickable Executive Q&amp;A Readiness Panel</h3>
+      <p class="note" style="margin:0 0 12px;">Select any anticipated government question below to display the concise briefing response:</p>
+      <div class="pills" id="qaPills"></div>
+      <div class="qa-box" id="qaBox">
+        <h4 id="qaQuestion"></h4>
+        <p id="qaAnswer"></p>
+        <div class="qa-takeaway" id="qaTakeaway"></div>
+      </div>
+
+      <div class="quote-block">
+        <blockquote>"If the pilot does not show a buyer and a saving, you have lost a demonstration, not a budget. If it does, you have a Ghanaian basis for the next decision."</blockquote>
+        <cite>— Kwame Osei-Tutu, CEO, OutsourcePro Ghana Limited</cite>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged visual">
+  <div class="lightbox-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lightbox-meta">
+      <div>
+        <strong id="lbTitle"></strong>
+        <span id="lbCap"></span>
+      </div>
+      <button class="lb-close" id="lbClose">Close &times;</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-wrap">
+    <div><strong>OutsourcePro Ghana Limited</strong> · Mandate covering Ghana, West Africa &amp; Maryland</div>
+    <div>
+      <a href="https://outsourceproglobal.com" target="_blank" rel="noopener">outsourceproglobal.com</a>
+      &nbsp;&middot;&nbsp;
+      <a href="mailto:info@outsourceproglobal.com">info@outsourceproglobal.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// === VERIFIED DATA ===
+const MODELS = {
+  mobile400: {
+    name: "Mobile / 400 Series",
+    municipalKgHr: [100, 150],
+    medicalKgHr: [60, 80],
+    bestFit: "Live 60-day demonstration, teaching hospitals, regional clinics, or transfer-station trials"
+  },
+  series2000: {
+    name: "2000 Series",
+    municipalKgHr: [600, 800],
+    medicalKgHr: [250, 350],
+    bestFit: "High-volume municipal transfer stations (up to ~19.2 tonnes/day per unit on 24-hour operation)"
+  }
+};
+
+const OFFTAKERS = [
+  {
+    category: "Industrial Boilers & Process Kilns",
+    examples: "Textiles, food processing, factories burning heavy fuel oil (HFO) or coal",
+    tier: "primary",
+    statusLabel: "Primary Pilot Target",
+    rationale: "Direct thermal fuel demand in Ghana's industrial corridors where sterile RDF can displace imported fossil fuel.",
+    pilotTest: "Certified lab calorific value, moisture & chlorine assay + supervised boiler co-firing trial."
+  },
+  {
+    category: "Brick & Ceramic Kilns",
+    examples: "Commercial clay brick, tile, and ceramic firing operations",
+    tier: "primary",
+    statusLabel: "Primary Pilot Target",
+    rationale: "Continuous high-heat kilns tolerate solid biomass/RDF blends well and actively seek lower-cost domestic fuel.",
+    pilotTest: "Batch firing test comparing flame stability, ash profile, and fuel substitution rate."
+  },
+  {
+    category: "Fuel Briquette Users",
+    examples: "Institutional kitchens, agro-processors, thermal users via optional briquetting press",
+    tier: "primary",
+    statusLabel: "Primary Pilot Target",
+    rationale: "Densifying sterile fluff into briquettes simplifies transport, storage, and manual or mechanical feeding.",
+    pilotTest: "Briquette density, burn-time, and emissions check using Ghanaian waste feedstock."
+  },
+  {
+    category: "Steel & Heavy Industry Trials",
+    examples: "Selective local steelworks and secondary thermal processes",
+    tier: "exploratory",
+    statusLabel: "Trial Candidate",
+    rationale: "Potential supplemental fuel stream subject to strict chloride and ash-chemistry tolerances.",
+    pilotTest: "Chemical composition report and technical review with plant engineers."
+  },
+  {
+    category: "Savanna Diamond Cement (Buipe)",
+    examples: "Northern Ghana integrated cement facility (dry kiln)",
+    tier: "exploratory",
+    statusLabel: "Exploratory Check",
+    rationale: "Only listed integrated dry-kiln plant in Ghana; no recorded alternative-fuel use today, and haulage from the south must be evaluated.",
+    pilotTest: "Technical dialogue on kiln feed readiness and northern feedstock proximity."
+  },
+  {
+    category: "Coastal Cement Grinding Plants",
+    examples: "Ghacem (Tema & Takoradi), Dangote (Tema), CIMAF (Tema)",
+    tier: "excluded",
+    statusLabel: "Not a Ghana Buyer",
+    rationale: "Grinding-only facilities importing clinker (Chamber of Cement Manufacturers noted in June 2026 local clinker production is not feasible due to limestone quality). Regional West African kilns are a later phase.",
+    pilotTest: "Excluded from Ghana pilot scope to keep commercial assumptions grounded."
+  }
+];
+
+const QA_ITEMS = [
+  {
+    id: "funding",
+    label: "1. Who Pays?",
+    question: "Who pays for the pilot—are you asking government to buy equipment today?",
+    answer: "No government equipment purchase is requested today. We are asking for one flagship pilot site, waste access, and a Joint Technical Working Group. Commercial funding and deployment terms for the demonstration are arranged with OutsourcePro's international technology partner—no day-one capital budget commitment is required from the Ministry.",
+    takeaway: "Key Takeaway: Zero day-one public capex; the 60-day pilot proves technical and buyer viability first."
+  },
+  {
+    id: "buyers",
+    label: "2. Local Buyers",
+    question: "Who will actually buy the RDF ('fluff') in Ghana?",
+    answer: "We are intentionally not pitching coastal cement grinding plants, because they import clinker rather than run clinker kilns. Our pilot targets real Ghanaian thermal users first: industrial boilers in textiles and food processing, brick and ceramic kilns, and fuel-briquette users, alongside an exploratory check with Savanna Diamond at Buipe.",
+    takeaway: "Key Takeaway: The pilot includes a live Ghanaian buyer test and certified lab fuel assay—not brochure assumptions."
+  },
+  {
+    id: "epa",
+    label: "3. EPA & Emissions",
+    question: "Is this incineration, and how will EPA permitting be handled?",
+    answer: "It is not an incinerator. OutsourcePro's on-site Converter is a patented, enclosed mechanical-thermal unit with no combustion, no smokestack, and no chemical additives—sterilizing waste at 151 °C for 3 minutes. Before any pilot operates, OutsourcePro will formally register and pursue full permitting with the Environmental Protection Authority under Act 1124 (2025) and L.I. 1652 (1999).",
+    takeaway: "Key Takeaway: Zero-combustion sterilization; full EPA registration and permitting before operation."
+  },
+  {
+    id: "collectors",
+    label: "4. Existing Collectors",
+    question: "What happens to existing sanitation contractors and collection agreements?",
+    answer: "Existing waste collectors keep collecting. OutsourcePro operates downstream—at the hospital compound or municipal transfer station—reducing waste volume by up to 80% and converting residue into domestic fuel. We upgrade the value chain after collection rather than competing with or displacing incumbent hauliers.",
+    takeaway: "Key Takeaway: Complements existing collectors; cuts haulage trips and extends landfill life."
+  },
+  {
+    id: "mandate",
+    label: "5. Mandate & Proof",
+    question: "Why OutsourcePro, and is the technology proven?",
+    answer: "OutsourcePro Ghana Limited brings OutsourcePro's on-site Converter technology under a mandate covering Ghana, West Africa, and Maryland. The Converter is a proven technology deployed across roughly 25 countries in hospitals, municipalities, airports, military sites, and industry, backed by commissioning, operator training, and a 12-month manufacturer warranty. Because Ghana would be the first West African deployment, we propose a live 60-day proof-of-concept.",
+    takeaway: "Key Takeaway: Ghanaian company backed by proven technology deployed across ~25 countries."
+  }
+];
+
+// === NAVIGATION & SLIDE FOCUS MODE ===
+const SEC_IDS = ["sec-overview", "sec-waste", "sec-converter", "sec-offtakers", "sec-pilot"];
+let slideMode = false;
+let currentSlideIdx = 0;
+
+const tabBtns = document.querySelectorAll(".tab-btn");
+const modeFullBtn = document.getElementById("modeFull");
+const modeSlideBtn = document.getElementById("modeSlide");
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+
+function setActiveTab(idx) {
+  currentSlideIdx = idx;
+  const targetId = SEC_IDS[idx];
+  tabBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+  document.querySelectorAll("section.sec").forEach((s, i) => {
+    s.classList.toggle("slide-active", i === idx);
+  });
+  btnPrev.disabled = idx === 0;
+  btnNext.disabled = idx === SEC_IDS.length - 1;
+  if (!slideMode) {
+    const el = document.getElementById(targetId);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+tabBtns.forEach((btn, idx) => {
+  btn.addEventListener("click", () => setActiveTab(idx));
+});
+
+modeFullBtn.addEventListener("click", () => {
+  slideMode = false;
+  document.body.classList.remove("slide-mode");
+  modeFullBtn.classList.add("active");
+  modeSlideBtn.classList.remove("active");
+});
+
+modeSlideBtn.addEventListener("click", () => {
+  slideMode = true;
+  document.body.classList.add("slide-mode");
+  modeSlideBtn.classList.add("active");
+  modeFullBtn.classList.remove("active");
+  setActiveTab(currentSlideIdx);
+});
+
+btnPrev.addEventListener("click", () => {
+  if (currentSlideIdx > 0) setActiveTab(currentSlideIdx - 1);
+});
+btnNext.addEventListener("click", () => {
+  if (currentSlideIdx < SEC_IDS.length - 1) setActiveTab(currentSlideIdx + 1);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (lightbox.classList.contains("open")) {
+    if (e.key === "Escape") closeLightbox();
+    return;
+  }
+  if (!slideMode) return;
+  if (e.key === "ArrowRight" && currentSlideIdx < SEC_IDS.length - 1) setActiveTab(currentSlideIdx + 1);
+  if (e.key === "ArrowLeft" && currentSlideIdx > 0) setActiveTab(currentSlideIdx - 1);
+});
+
+// === LIGHTBOX ===
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbTitle = document.getElementById("lbTitle");
+const lbCap = document.getElementById("lbCap");
+const lbClose = document.getElementById("lbClose");
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+}
+
+document.querySelectorAll(".gallery-item").forEach(item => {
+  item.addEventListener("click", () => {
+    lbImg.src = item.dataset.img;
+    lbImg.alt = item.dataset.title;
+    lbTitle.textContent = item.dataset.title;
+    lbCap.textContent = item.dataset.cap;
+    lightbox.classList.add("open");
+  });
+});
+lbClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+// === SECTION 1 CHARTS ===
+Chart.defaults.font.family = "Inter, sans-serif";
+Chart.defaults.color = "#42544e";
+
+new Chart(document.getElementById("chartKpone"), {
+  type: "bar",
+  data: {
+    labels: ["Design Capacity", "Current Daily Load"],
+    datasets: [{
+      label: "Tonnes / Day",
+      data: [700, 1400],
+      backgroundColor: ["#2b8a3e", "#c9a227"],
+      borderRadius: 8,
+      barThickness: 48
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.dataIndex === 1 ? ">1,400 tonnes/day (>2x capacity)" : "700 tonnes/day design capacity"
+        }
+      }
+    },
+    scales: {
+      y: { beginAtZero: true, max: 1600, title: { display: true, text: "Tonnes / Day" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartAccra"), {
+  type: "doughnut",
+  data: {
+    labels: ["Organic (~67%)", "Non-Organic & Recyclables (~33%)"],
+    datasets: [{
+      data: [67, 33],
+      backgroundColor: ["#0b3b2e", "#c9a227"],
+      borderWidth: 2,
+      borderColor: "#ffffff"
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: "58%",
+    plugins: {
+      legend: { position: "bottom" }
+    }
+  }
+});
+
+new Chart(document.getElementById("chartTransform"), {
+  type: "bar",
+  data: {
+    labels: ["Raw Waste (100%)", "RDF Volume (20%)", "RDF Weight (50%)"],
+    datasets: [{
+      label: "% of Original",
+      data: [100, 20, 50],
+      backgroundColor: ["#94a69f", "#2b8a3e", "#0b3b2e"],
+      borderRadius: 8,
+      barThickness: 40
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.parsed.y + "% of raw baseline"
+        }
+      }
+    },
+    scales: {
+      y: { beginAtZero: true, max: 110, title: { display: true, text: "% of Raw Baseline" } }
+    }
+  }
+});
+
+// === SECTION 2 LIVE ESTIMATOR ===
+let estState = { model: "mobile400", feed: "municipal", hours: 16, units: 1 };
+
+function fmtRange(low, high, dec = 1) {
+  const f = (n) => n >= 1000 ? Math.round(n).toLocaleString("en-US") : n.toFixed(dec).replace(/\.0+$/, "");
+  return f(low) + "–" + f(high);
+}
+
+const estChart = new Chart(document.getElementById("chartEst"), {
+  type: "bar",
+  data: {
+    labels: ["Raw Waste Intake", "Dry Sterile RDF Output"],
+    datasets: [
+      { label: "Low Spec (t/day)", data: [1.6, 0.8], backgroundColor: "#2b8a3e", borderRadius: 6 },
+      { label: "High Spec (t/day)", data: [2.4, 1.2], backgroundColor: "#0b3b2e", borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { position: "bottom" } },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: "Tonnes / Day" } }
+    }
+  }
+});
+
+function updateEstimator() {
+  const m = MODELS[estState.model];
+  const [rLow, rHigh] = estState.feed === "municipal" ? m.municipalKgHr : m.medicalKgHr;
+  const hrs = estState.hours;
+  const u = estState.units;
+
+  const wasteKgLow = rLow * hrs * u;
+  const wasteKgHigh = rHigh * hrs * u;
+  const wasteTLow = wasteKgLow / 1000;
+  const wasteTHigh = wasteKgHigh / 1000;
+
+  const rdfKgLow = wasteKgLow * 0.5;
+  const rdfKgHigh = wasteKgHigh * 0.5;
+  const rdfTLow = rdfKgLow / 1000;
+  const rdfTHigh = rdfKgHigh / 1000;
+
+  const gjLow = (rdfKgLow * 8) / 1000;
+  const gjHigh = (rdfKgHigh * 14) / 1000;
+
+  document.getElementById("hoursVal").textContent = hrs + " hrs";
+  document.getElementById("outWaste").textContent = fmtRange(wasteTLow, wasteTHigh, 2) + " t/day";
+  document.getElementById("outWasteKg").textContent = fmtRange(wasteKgLow, wasteKgHigh, 0) + " kg/day (" + u + (u === 1 ? " unit" : " units") + ")";
+  document.getElementById("outRdf").textContent = fmtRange(rdfTLow, rdfTHigh, 2) + " t/day";
+  document.getElementById("outRdfKg").textContent = fmtRange(rdfKgLow, rdfKgHigh, 0) + " kg/day dry fluff";
+  document.getElementById("outEnergy").textContent = fmtRange(gjLow, gjHigh, 1) + " GJ/day";
+
+  document.getElementById("specUnit").textContent = m.name + " (" + u + (u === 1 ? " unit" : " units") + " selected)";
+  document.getElementById("specRate").textContent = rLow + "–" + rHigh + " kg/hr per unit (" + estState.feed + ")";
+  document.getElementById("specFit").textContent = m.bestFit;
+
+  estChart.data.datasets[0].data = [Number(wasteTLow.toFixed(2)), Number(rdfTLow.toFixed(2))];
+  estChart.data.datasets[1].data = [Number(wasteTHigh.toFixed(2)), Number(rdfTHigh.toFixed(2))];
+  estChart.update();
+}
+
+document.querySelectorAll("#modelPills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#modelPills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    estState.model = btn.dataset.model;
+    updateEstimator();
+  });
+});
+
+document.querySelectorAll("#feedPills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#feedPills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    estState.feed = btn.dataset.feed;
+    updateEstimator();
+  });
+});
+
+document.getElementById("hoursSlider").addEventListener("input", (e) => {
+  estState.hours = Number(e.target.value);
+  updateEstimator();
+});
+
+document.querySelectorAll("#unitsPills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#unitsPills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    estState.units = Number(btn.dataset.units);
+    updateEstimator();
+  });
+});
+
+updateEstimator();
+
+// === SECTION 3 OFF-TAKERS ===
+function renderBuyers(tier) {
+  const list = tier === "all" ? OFFTAKERS : OFFTAKERS.filter(b => b.tier === tier);
+  const cardsEl = document.getElementById("buyerCards");
+  const tbodyEl = document.getElementById("buyerTableBody");
+
+  cardsEl.innerHTML = list.map(b => `
+    <div class="buyer-card">
+      <div><span class="badge ${b.tier}">${b.statusLabel}</span></div>
+      <h4>${b.category}</h4>
+      <div class="b-ex">${b.examples}</div>
+      <p class="b-rat">${b.rationale}</p>
+      <div class="b-test"><b>60-Day Pilot Test:</b> ${b.pilotTest}</div>
+    </div>
+  `).join("");
+
+  tbodyEl.innerHTML = list.map(b => `
+    <tr>
+      <td><strong>${b.category}</strong><br><span style="font-size:12px;color:#52635d;">${b.examples}</span></td>
+      <td><span class="badge ${b.tier}">${b.statusLabel}</span></td>
+      <td>${b.rationale}</td>
+      <td>${b.pilotTest}</td>
+    </tr>
+  `).join("");
+}
+
+document.querySelectorAll("#buyerPills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#buyerPills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderBuyers(btn.dataset.tier);
+  });
+});
+renderBuyers("all");
+
+// === SECTION 4 Q&A ===
+const qaPillsEl = document.getElementById("qaPills");
+function renderQa(id) {
+  const item = QA_ITEMS.find(q => q.id === id) || QA_ITEMS[0];
+  document.querySelectorAll("#qaPills .pill").forEach(b => b.classList.toggle("active", b.dataset.id === item.id));
+  document.getElementById("qaQuestion").textContent = item.question;
+  document.getElementById("qaAnswer").textContent = item.answer;
+  document.getElementById("qaTakeaway").textContent = item.takeaway;
+}
+
+qaPillsEl.innerHTML = QA_ITEMS.map((q, i) =>
+  `<button class="pill ${i === 0 ? "active" : ""}" data-id="${q.id}">${q.label}</button>`
+).join("");
+
+document.querySelectorAll("#qaPills .pill").forEach(btn => {
+  btn.addEventListener("click", () => renderQa(btn.dataset.id));
+});
+renderQa("funding");
+</script>
+</body>
+</html>
